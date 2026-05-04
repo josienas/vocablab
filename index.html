@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>研究所英文單字練習</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;1,300&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e10;
+    --surface: #18181c;
+    --surface2: #222228;
+    --border: #2e2e38;
+    --accent: #c8f564;
+    --accent2: #64c8f5;
+    --text: #f0f0f0;
+    --muted: #888;
+    --danger: #f56464;
+    --success: #64f5a0;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans TC', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Header ── */
+  header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+  header h1 span { color: var(--accent); font-style: italic; }
+  .badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    margin-left: auto;
+  }
+
+  /* ── Nav Tabs ── */
+  nav {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  nav button {
+    flex: 1;
+    padding: 13px 8px;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  nav button.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  nav button:hover:not(.active) { color: var(--text); }
+
+  /* ── Main Content ── */
+  main { flex: 1; overflow-y: auto; padding: 20px 16px 40px; max-width: 640px; margin: 0 auto; width: 100%; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all .15s;
+    font-weight: 500;
+  }
+  .btn-primary { background: var(--accent); color: #111; }
+  .btn-primary:hover { background: #d9ff6e; }
+  .btn-primary:active { transform: scale(.97); }
+  .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-danger { background: #2d1a1a; color: var(--danger); border: 1px solid #5a2a2a; }
+  .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+  .btn-full { width: 100%; }
+
+  /* ── Textarea & Input ── */
+  textarea, input[type=text] {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.88rem;
+    padding: 12px;
+    resize: vertical;
+    transition: border .15s;
+    outline: none;
+  }
+  textarea:focus, input:focus { border-color: var(--accent2); }
+  textarea { min-height: 140px; }
+
+  /* ── Word List ── */
+  .word-list { display: flex; flex-direction: column; gap: 8px; }
+  .word-item {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    position: relative;
+  }
+  .word-en {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.92rem;
+    color: var(--accent2);
+    min-width: 120px;
+  }
+  .word-zh { font-size: 0.88rem; flex: 1; }
+  .word-item .del-btn {
+    background: none; border: none; color: var(--border);
+    cursor: pointer; font-size: 1rem; padding: 2px 6px;
+    border-radius: 4px; transition: color .15s;
+    flex-shrink: 0;
+  }
+  .word-item .del-btn:hover { color: var(--danger); }
+
+  /* ── AI Loading ── */
+  .loading {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--muted); font-size: 0.85rem; padding: 8px 0;
+  }
+  .spinner {
+    width: 16px; height: 16px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Quiz ── */
+  .quiz-setup { display: flex; flex-direction: column; gap: 12px; }
+  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mode-btn {
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all .15s;
+  }
+  .mode-btn.selected { border-color: var(--accent); background: #1e2a10; }
+  .mode-btn .mode-icon { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+  .mode-btn .mode-label { font-size: 0.8rem; color: var(--text); }
+  .mode-btn .mode-desc { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── Quiz Card ── */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  .quiz-progress {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width .3s;
+  }
+  .quiz-prompt {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    font-family: 'DM Mono', monospace;
+  }
+  .quiz-word {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+  .quiz-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; }
+
+  /* Choice Quiz */
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice-btn {
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 0.88rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: all .15s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--accent2); }
+  .choice-btn.correct { border-color: var(--success); background: #0d2a1a; color: var(--success); }
+  .choice-btn.wrong { border-color: var(--danger); background: #2a0d0d; color: var(--danger); }
+  .choice-btn:disabled { cursor: default; }
+  .choice-alpha {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    background: var(--border);
+    border-radius: 4px;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Typing Quiz */
+  .typing-area { margin-top: 8px; }
+  .typing-area input {
+    text-align: center;
+    font-size: 1.1rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .typing-hint {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 8px;
+    font-family: 'DM Mono', monospace;
+  }
+  .answer-reveal {
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--surface2);
+    border-radius: 8px;
+    font-size: 0.88rem;
+    border-left: 3px solid var(--accent);
+  }
+  .answer-reveal .correct-ans {
+    font-family: 'DM Mono', monospace;
+    color: var(--accent);
+    font-size: 1rem;
+  }
+
+  /* Flashcard */
+  .flashcard-container { perspective: 800px; margin: 10px 0 20px; }
+  .flashcard {
+    width: 100%;
+    height: 160px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .5s cubic-bezier(.4,0,.2,1);
+    cursor: pointer;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flashcard-face {
+    position: absolute; inset: 0;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px;
+    backface-visibility: hidden;
+  }
+  .flashcard-back { transform: rotateY(180deg); border-color: var(--accent); }
+  .flashcard-tap { font-size: 0.72rem; color: var(--muted); position: absolute; bottom: 12px; }
+  .fc-word {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    color: var(--text);
+  }
+  .fc-zh { font-size: 1.1rem; color: var(--accent); }
+
+  .fc-btns { display: flex; gap: 10px; margin-top: 4px; }
+
+  /* Result Screen */
+  .result-screen { text-align: center; padding: 20px 0; }
+  .result-score {
+    font-family: 'Fraunces', serif;
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .result-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; margin-bottom: 20px; }
+  .wrong-list { text-align: left; margin-top: 16px; }
+  .wrong-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface2);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    border-left: 3px solid var(--danger);
+  }
+  .wrong-item .w-en { font-family: 'DM Mono', monospace; color: var(--accent2); font-size: 0.88rem; }
+  .wrong-item .w-zh { font-size: 0.85rem; color: var(--muted); }
+
+  /* Settings */
+  .setting-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-label { color: var(--text); }
+  .setting-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .toggle {
+    width: 44px; height: 24px;
+    background: var(--border);
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    transition: background .2s;
+    border: none;
+    flex-shrink: 0;
+  }
+  .toggle.on { background: var(--accent); }
+  .toggle::after {
+    content: '';
+    width: 18px; height: 18px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px; left: 3px;
+    transition: transform .2s;
+  }
+  .toggle.on::after { transform: translateX(20px); }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .empty-icon { font-size: 2.5rem; margin-bottom: 10px; }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #1a2a3a;
+    color: var(--accent2);
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    margin-right: 4px;
+  }
+
+  /* Responsive */
+  @media (min-width: 480px) {
+    main { padding: 24px 24px 60px; }
+    .quiz-word { font-size: 2.4rem; }
+  }
+
+  /* ── PDF Upload ── */
+  .pdf-dropzone {
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .2s;
+    background: var(--surface2);
+  }
+  .pdf-dropzone:hover { border-color: var(--accent2); background: #1a1e2a; }
+  .pdf-dropzone.dragover { border-color: var(--accent); background: #1a2a10; }
+  .pdf-drop-icon { font-size: 2rem; margin-bottom: 6px; }
+  .pdf-drop-text { font-size: 0.9rem; color: var(--text); }
+  .pdf-drop-sub { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+  .pdf-page-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+  }
+  .pdf-page-num {
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    font-size: 0.75rem;
+    min-width: 48px;
+  }
+  .pdf-page-check {
+    width: 16px; height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .pdf-page-preview {
+    width: 40px; height: 52px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .pdf-extract-btn {
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  .import-divider {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.78rem;
+    margin: 4px 0 14px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── Mastery / Familiarity ── */
+  .mastery-bar-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+  }
+  .mastery-label { min-width: 56px; color: var(--muted); font-size: 0.75rem; }
+  .mastery-track {
+    flex: 1; height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .mastery-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width .5s;
+  }
+  .mastery-count { min-width: 28px; text-align: right; color: var(--muted); font-size: 0.75rem; font-family: 'DM Mono', monospace; }
+
+  /* familiarity dot on word items */
+  .fam-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── Learn Browse ── */
+  .learn-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .learn-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .learn-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+  }
+  .learn-en {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    word-break: break-word;
+  }
+  .learn-zh {
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .learn-fam {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    background: var(--surface2);
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+  .learn-nav {
+    display: flex; gap: 10px; align-items: center; justify-content: center;
+    margin-top: 4px;
+  }
+  .learn-counter {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    min-width: 60px;
+    text-align: center;
+  }
+
+  /* ── Speak Button ── */
+  .speak-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all .15s;
+    flex-shrink: 0;
+  }
+  .speak-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .speak-btn:active { transform: scale(.92); }
+
+  .hidden { display: none !important; }
+  .mt8 { margin-top: 8px; }
+  .mt12 { margin-top: 12px; }
+  .mt16 { margin-top: 16px; }
+  .flex-row { display: flex; gap: 8px; align-items: center; }
+  .flex-end { justify-content: flex-end; }
+  .text-muted { color: var(--muted); font-size: 0.82rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Vocab<span>Lab</span></h1>
+  </div>
+  <span class="badge" id="wordCount">0 個單字</span>
+</header>
+
+<nav>
+  <button class="active" onclick="switchTab('import')" id="tab-import">📥 匯入</button>
+  <button onclick="switchTab('words')" id="tab-words">📚 單字庫</button>
+  <button onclick="switchTab('learn')" id="tab-learn">🧠 學習</button>
+  <button onclick="switchTab('quiz')" id="tab-quiz">✏️ 測驗</button>
+</nav>
+
+<main>
+
+  <!-- ── 匯入頁 ── -->
+  <section class="section active" id="sec-import">
+
+    <!-- Excel Upload Card -->
+    <div class="card">
+      <div class="card-title">📊 上傳 Excel 單字表</div>
+      <div id="xlsxDropZone" class="pdf-dropzone" onclick="document.getElementById('xlsxFileInput').click()">
+        <div class="pdf-drop-icon">📂</div>
+        <div class="pdf-drop-text">點擊選擇 .xlsx / .xls 檔案</div>
+        <div class="pdf-drop-sub">A欄 英文　B欄 中文（支援有無標題列）</div>
+      </div>
+      <input type="file" id="xlsxFileInput" accept=".xlsx,.xls" style="display:none" onchange="handleXlsxUpload(this)">
+
+      <!-- column picker (hidden until file loaded) -->
+      <div id="xlsxColPicker" class="hidden" style="margin-top:12px">
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:8px; font-family:'DM Mono',monospace;">預覽前 5 筆，確認欄位對應</div>
+        <div id="xlsxPreview"></div>
+        <div class="flex-row mt12" style="gap:8px; flex-wrap:wrap">
+          <div style="flex:1; min-width:120px">
+            <div style="font-size:0.75rem; color:var(--muted); margin-bottom:4px">英文欄</div>
+            <select id="colEn" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:6px; color:var(--text); padding:6px 8px; font-size:0.85rem;"></select>
+          </div>
+          <div style="flex:1; min-width:120px">
+            <div style="font-size:0.75rem; color:var(--muted); margin-bottom:4px">中文欄</div>
+            <select id="colZh" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:6px; color:var(--text); padding:6px 8px; font-size:0.85rem;"></select>
+          </div>
+        </div>
+        <div class="flex-row mt12" style="justify-content:space-between">
+          <button class="btn btn-secondary btn-sm" onclick="resetXlsx()">重新選擇</button>
+          <button class="btn btn-primary" onclick="importXlsx()">匯入單字庫 →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🤖 傳給 AI 的提示詞</div>
+      <div style="font-size:0.8rem; color:var(--muted); margin-bottom:10px">複製這段提示詞，連同你的講義一起貼給 AI，它會幫你整理成可以直接上傳的 Excel</div>
+      <div id="promptBox" style="
+        background:var(--surface2);
+        border:1px solid var(--border);
+        border-radius:8px;
+        padding:12px;
+        font-size:0.8rem;
+        color:var(--text);
+        line-height:1.7;
+        font-family:'DM Mono',monospace;
+        white-space:pre-wrap;
+        user-select:all;
+      ">請幫我從以下講義中，找出所有重要的英文單字或片語（特別是學術、專業詞彙），整理成 Excel 表格。
+
+格式要求：
+- A欄：英文單字或片語
+- B欄：中文意思（2～6字，簡潔）
+- 第一列為標題：English / 中文
+- 只取有學習價值的詞，忽略 the / is / and 等基礎詞
+- 每個單字獨立一列，不要合併
+
+請直接輸出表格內容（可用 tab 分隔），我會複製後貼到 Excel。
+
+以下是講義內容：
+</div>
+      <button class="btn btn-secondary btn-full" style="margin-top:10px" onclick="copyPrompt()">📋 複製提示詞</button>
+    </div>
+
+
+      <div class="flex-row">
+        <input type="text" id="manualEn" placeholder="英文單字" style="flex:1">
+        <input type="text" id="manualZh" placeholder="中文意思" style="flex:1">
+        <button class="btn btn-primary btn-sm" onclick="addManual()">加入</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 單字庫 ── -->
+  <section class="section" id="sec-words">
+    <div class="flex-row" style="justify-content:space-between; margin-bottom:12px">
+      <span class="text-muted" id="wordCountLabel">共 0 個單字</span>
+      <div class="flex-row" style="gap:6px">
+        <button class="btn btn-secondary btn-sm" onclick="backupData()">💾 備份</button>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('restoreInput').click()">📂 還原</button>
+        <button class="btn btn-danger btn-sm" onclick="clearAll()">🗑 清除</button>
+      </div>
+    </div>
+    <input type="file" id="restoreInput" accept=".json" style="display:none" onchange="restoreData(this)">
+    <div id="wordListContainer">
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <div>還沒有單字</div>
+        <div style="margin-top:6px">到「匯入」頁面貼上講義文字</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 學習模式 ── -->
+  <section class="section" id="sec-learn">
+    <div id="learnSetup">
+      <div class="card">
+        <div class="card-title">🧠 學習模式</div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:14px; line-height:1.6">
+          先瀏覽單字和中文，記熟後再進測驗。<br>每次作答都會更新熟悉度。
+        </div>
+        <div class="mode-grid" style="margin-bottom:14px">
+          <div class="mode-btn selected" onclick="selectLearnSource('all')" id="ls-all">
+            <span class="mode-icon">📚</span>
+            <div class="mode-label">全部單字</div>
+            <div class="mode-desc" id="ls-all-count">— 個</div>
+          </div>
+          <div class="mode-btn" onclick="selectLearnSource('weak')" id="ls-weak">
+            <span class="mode-icon">🔥</span>
+            <div class="mode-label">需要加強</div>
+            <div class="mode-desc" id="ls-weak-count">— 個</div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="startLearn()">開始學習</button>
+      </div>
+
+      <!-- 熟悉度總覽 -->
+      <div class="card" id="masteryOverview">
+        <div class="card-title">📊 整體熟悉度</div>
+        <div id="masteryBars"></div>
+      </div>
+    </div>
+
+    <!-- 學習瀏覽區 -->
+    <div id="learnBrowse" class="hidden"></div>
+  </section>
+
+  <!-- ── 測驗 ── -->
+  <section class="section" id="sec-quiz">
+    <div id="quizSetup">
+      <div class="card quiz-setup">
+        <div class="card-title">📋 選擇測驗模式</div>
+        <div class="mode-grid">
+          <div class="mode-btn selected" onclick="selectMode('choice')" id="mode-choice">
+            <span class="mode-icon">🔘</span>
+            <div class="mode-label">選擇題</div>
+            <div class="mode-desc">4 選 1</div>
+          </div>
+          <div class="mode-btn" onclick="selectMode('typing')" id="mode-typing">
+            <span class="mode-icon">⌨️</span>
+            <div class="mode-label">拼寫練習</div>
+            <div class="mode-desc">自己打出單字</div>
+          </div>
+          <div class="mode-btn" onclick="selectMode('flashcard')" id="mode-flashcard">
+            <span class="mode-icon">🃏</span>
+            <div class="mode-label">單字卡</div>
+            <div class="mode-desc">翻牌記憶</div>
+          </div>
+          <div class="mode-btn" onclick="selectMode('zh2en')" id="mode-zh2en">
+            <span class="mode-icon">🔄</span>
+            <div class="mode-label">中翻英</div>
+            <div class="mode-desc">看中文拼英文</div>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <div class="setting-label" style="font-size:0.82rem; margin-bottom:6px">題數</div>
+            <div class="flex-row">
+              <button class="btn btn-secondary btn-sm" onclick="setQuizCount(10)" id="cnt-10">10 題</button>
+              <button class="btn btn-secondary btn-sm" onclick="setQuizCount(20)" id="cnt-20">20 題</button>
+              <button class="btn btn-secondary btn-sm" onclick="setQuizCount(0)" id="cnt-all">全部</button>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <div class="setting-label" style="font-size:0.82rem">優先考弱點單字</div>
+              <div style="font-size:0.72rem; color:var(--muted); margin-top:2px">答錯的優先出題</div>
+            </div>
+            <button class="toggle" id="srToggle" onclick="toggleSR()"></button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="startQuiz()">開始測驗</button>
+      </div>
+    </div>
+    <div id="quizArea" class="hidden"></div>
+    <div id="resultArea" class="hidden"></div>
+  </section>
+
+</main>
+
+<script>
+// ─── State ───
+let words = JSON.parse(localStorage.getItem('vocabWords') || '[]');
+// mastery: { [en]: { correct: N, wrong: N } }
+let mastery = JSON.parse(localStorage.getItem('vocabMastery') || '{}');
+let quizMode = 'choice';
+let quizCount = 10;
+let quizWords = [];
+let quizIndex = 0;
+let quizScore = 0;
+let wrongWords = [];
+let fcFlipped = false;
+let useSR = false; // spaced repetition toggle
+
+// Learn state
+let learnSource = 'all'; // 'all' | 'weak'
+let learnWords = [];
+let learnIndex = 0;
+
+function saveWords() {
+  localStorage.setItem('vocabWords', JSON.stringify(words));
+  localStorage.setItem('vocabMastery', JSON.stringify(mastery));
+  updateWordCount();
+}
+
+function getMastery(en) {
+  return mastery[en] || { correct: 0, wrong: 0 };
+}
+
+// familiarity level 0-4: 0=new, 1=seen, 2=learning, 3=good, 4=mastered
+function famLevel(en) {
+  const m = getMastery(en);
+  const total = m.correct + m.wrong;
+  if (total === 0) return 0;
+  const rate = m.correct / total;
+  if (m.correct >= 5 && rate >= 0.85) return 4;
+  if (m.correct >= 3 && rate >= 0.7) return 3;
+  if (m.correct >= 1 && rate >= 0.5) return 2;
+  return 1;
+}
+
+const famColors = ['#555', '#f5a623', '#64c8f5', '#a8e063', '#c8f564'];
+const famLabels = ['未學', '認識中', '學習中', '熟悉', '已掌握'];
+
+function recordAnswer(en, correct) {
+  if (!mastery[en]) mastery[en] = { correct: 0, wrong: 0 };
+  if (correct) mastery[en].correct++;
+  else mastery[en].wrong++;
+  localStorage.setItem('vocabMastery', JSON.stringify(mastery));
+}
+
+function updateWordCount() {
+  const n = words.length;
+  document.getElementById('wordCount').textContent = n + ' 個單字';
+  document.getElementById('wordCountLabel').textContent = '共 ' + n + ' 個單字';
+}
+
+// ─── Tab ───
+function switchTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + tab).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (tab === 'words') renderWordList();
+  if (tab === 'quiz') resetQuizUI();
+  if (tab === 'learn') renderLearnSetup();
+}
+
+// ─── TTS ───
+let ttsVoice = null;
+function initTTS() {
+  // Wait for voices to load (needed on some browsers)
+  const load = () => {
+    const voices = speechSynthesis.getVoices();
+    ttsVoice = voices.find(v => v.lang.startsWith('en-US') && v.localService) ||
+               voices.find(v => v.lang.startsWith('en')) ||
+               voices[0] || null;
+  };
+  load();
+  speechSynthesis.onvoiceschanged = load;
+}
+initTTS();
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return showToast('你的瀏覽器不支援語音');
+  speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'en-US';
+  utt.rate = 0.85;
+  if (ttsVoice) utt.voice = ttsVoice;
+  speechSynthesis.speak(utt);
+}
+
+// speak button HTML helper
+function speakBtn(text) {
+  return `<button class="speak-btn" onclick="speak('${text.replace(/'/g,"\\'")}')">🔊</button>`;
+}
+
+// ─── XLSX Upload ───
+let xlsxRows = [];   // raw rows from SheetJS
+let xlsxHeaders = [];
+
+// Drag and drop
+const xlsxZone = document.getElementById('xlsxDropZone');
+xlsxZone.addEventListener('dragover', e => { e.preventDefault(); xlsxZone.classList.add('dragover'); });
+xlsxZone.addEventListener('dragleave', () => xlsxZone.classList.remove('dragover'));
+xlsxZone.addEventListener('drop', e => {
+  e.preventDefault();
+  xlsxZone.classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if (file) loadXlsx(file);
+});
+
+async function handleXlsxUpload(input) {
+  const file = input.files[0];
+  if (file) await loadXlsx(file);
+  input.value = '';
+}
+
+async function loadXlsx(file) {
+  // Load SheetJS dynamically
+  if (!window.XLSX) {
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+  }
+
+  const buf = await file.arrayBuffer();
+  const wb = XLSX.read(buf, { type: 'array' });
+  const ws = wb.Sheets[wb.SheetNames[0]];
+  const data = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+
+  if (!data || data.length < 2) return showToast('Excel 資料太少，至少需要 2 列');
+
+  // Detect if first row is header (contains non-numeric strings like "英文", "word"...)
+  const firstRow = data[0].map(c => String(c).trim());
+  const looksLikeHeader = firstRow.some(c => /[\u4e00-\u9fff]/.test(c) || /^[a-zA-Z\s]+$/.test(c));
+
+  if (looksLikeHeader) {
+    xlsxHeaders = firstRow;
+    xlsxRows = data.slice(1);
+  } else {
+    xlsxHeaders = firstRow.map((_, i) => `欄 ${String.fromCharCode(65 + i)}`);
+    xlsxRows = data;
+  }
+
+  // Populate column selectors
+  const colEn = document.getElementById('colEn');
+  const colZh = document.getElementById('colZh');
+  colEn.innerHTML = xlsxHeaders.map((h, i) => `<option value="${i}">${h || '欄 ' + String.fromCharCode(65+i)}</option>`).join('');
+  colZh.innerHTML = xlsxHeaders.map((h, i) => `<option value="${i}">${h || '欄 ' + String.fromCharCode(65+i)}</option>`).join('');
+
+  // Default: col 0 = EN, col 1 = ZH
+  colEn.value = 0;
+  colZh.value = Math.min(1, xlsxHeaders.length - 1);
+
+  renderXlsxPreview();
+  document.getElementById('xlsxColPicker').classList.remove('hidden');
+}
+
+function renderXlsxPreview() {
+  const enIdx = parseInt(document.getElementById('colEn').value);
+  const zhIdx = parseInt(document.getElementById('colZh').value);
+  const preview = xlsxRows.slice(0, 5);
+
+  document.getElementById('xlsxPreview').innerHTML = `
+    <div class="word-list">
+      ${preview.map(row => {
+        const en = String(row[enIdx] || '').trim();
+        const zh = String(row[zhIdx] || '').trim();
+        if (!en && !zh) return '';
+        return `<div class="word-item">
+          <span class="word-en">${en || '—'}</span>
+          <span class="word-zh">${zh || '—'}</span>
+        </div>`;
+      }).join('')}
+    </div>
+    <div style="font-size:0.75rem; color:var(--muted); margin-top:8px">共 ${xlsxRows.length} 筆資料</div>
+  `;
+}
+
+// Re-render preview when column selection changes
+document.getElementById('colEn')?.addEventListener('change', renderXlsxPreview);
+document.getElementById('colZh')?.addEventListener('change', renderXlsxPreview);
+
+function importXlsx() {
+  const enIdx = parseInt(document.getElementById('colEn').value);
+  const zhIdx = parseInt(document.getElementById('colZh').value);
+  if (enIdx === zhIdx) return showToast('英文欄和中文欄不能相同');
+
+  let added = 0, skipped = 0;
+  xlsxRows.forEach(row => {
+    const en = String(row[enIdx] || '').trim();
+    const zh = String(row[zhIdx] || '').trim();
+    if (!en || !zh) return;
+    if (words.find(w => w.en.toLowerCase() === en.toLowerCase())) { skipped++; return; }
+    words.push({ en, zh });
+    added++;
+  });
+
+  saveWords();
+  resetXlsx();
+  switchTab('words');
+  showToast(`✅ 匯入 ${added} 個單字${skipped ? `，${skipped} 筆重複跳過` : ''}`);
+}
+
+function resetXlsx() {
+  xlsxRows = [];
+  xlsxHeaders = [];
+  document.getElementById('xlsxColPicker').classList.add('hidden');
+  document.getElementById('xlsxPreview').innerHTML = '';
+}
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = resolve; s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+
+function copyPrompt() {
+  const text = document.getElementById('promptBox').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('✅ 提示詞已複製，去貼給 AI 吧！');
+  }).catch(() => {
+    // Fallback for older browsers
+    const sel = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(document.getElementById('promptBox'));
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand('copy');
+    sel.removeAllRanges();
+    showToast('✅ 提示詞已複製！');
+  });
+}
+
+function addManual() {
+  const en = document.getElementById('manualEn').value.trim();
+  const zh = document.getElementById('manualZh').value.trim();
+  if (!en || !zh) return alert('請填寫英文和中文');
+  if (words.find(w => w.en.toLowerCase() === en.toLowerCase())) return alert('單字已存在');
+  words.push({ en, zh });
+  saveWords();
+  document.getElementById('manualEn').value = '';
+  document.getElementById('manualZh').value = '';
+  showToast('✅ 已加入：' + en);
+}
+
+// ─── Word List ───
+function renderWordList() {
+  const c = document.getElementById('wordListContainer');
+  if (!words.length) {
+    c.innerHTML = `<div class="empty-state"><div class="empty-icon">📭</div><div>還沒有單字</div><div style="margin-top:6px">到「匯入」頁面上傳 Excel</div></div>`;
+    return;
+  }
+  c.innerHTML = `<div class="word-list">${words.map((w,i) => {
+    const lv = famLevel(w.en);
+    const m = getMastery(w.en);
+    const total = m.correct + m.wrong;
+    return `<div class="word-item">
+      <span class="fam-dot" style="background:${famColors[lv]}" title="${famLabels[lv]}"></span>
+      <span class="word-en">${w.en}</span>
+      <span class="word-zh">${w.zh}</span>
+      <span style="font-size:0.7rem; color:var(--muted); font-family:'DM Mono',monospace; flex-shrink:0">${total > 0 ? Math.round(m.correct/total*100)+'%' : ''}</span>
+      <button class="speak-btn" onclick="speak('${w.en.replace(/'/g,"\\'")}')">🔊</button>
+      <button class="del-btn" onclick="deleteWord(${i})">✕</button>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function deleteWord(i) {
+  words.splice(i, 1);
+  saveWords();
+  renderWordList();
+}
+
+function clearAll() {
+  if (!confirm('確定要清除全部單字嗎？')) return;
+  words = [];
+  saveWords();
+  renderWordList();
+}
+
+function backupData() {
+  const data = { words, mastery, exportedAt: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const date = new Date().toLocaleDateString('zh-TW').replace(/\//g, '-');
+  a.download = `vocablab-backup-${date}.json`;
+  a.click();
+  showToast('✅ 備份完成！');
+}
+
+function restoreData(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data.words)) throw new Error('格式不對');
+      if (!confirm(`還原後會覆蓋目前的 ${words.length} 個單字，確定嗎？`)) return;
+      words = data.words;
+      mastery = data.mastery || {};
+      saveWords();
+      renderWordList();
+      showToast(`✅ 還原完成，共 ${words.length} 個單字`);
+    } catch {
+      showToast('❌ 檔案格式錯誤，請選擇備份的 JSON 檔');
+    }
+  };
+  reader.readAsText(file);
+  input.value = '';
+}
+
+// ─── Learn Mode ───
+function renderLearnSetup() {
+  const weak = words.filter(w => famLevel(w.en) <= 2);
+  document.getElementById('ls-all-count').textContent = words.length + ' 個';
+  document.getElementById('ls-weak-count').textContent = weak.length + ' 個';
+
+  // mastery overview
+  const counts = [0,0,0,0,0];
+  words.forEach(w => counts[famLevel(w.en)]++);
+  const bars = counts.map((n, lv) => `
+    <div class="mastery-bar-row">
+      <span class="mastery-label" style="color:${famColors[lv]}">${famLabels[lv]}</span>
+      <div class="mastery-track">
+        <div class="mastery-fill" style="width:${words.length ? n/words.length*100 : 0}%; background:${famColors[lv]}"></div>
+      </div>
+      <span class="mastery-count">${n}</span>
+    </div>
+  `).join('');
+  document.getElementById('masteryBars').innerHTML = bars || '<div style="color:var(--muted);font-size:0.85rem">還沒有學習記錄</div>';
+  document.getElementById('learnSetup').classList.remove('hidden');
+  document.getElementById('learnBrowse').classList.add('hidden');
+}
+
+function selectLearnSource(src) {
+  learnSource = src;
+  document.querySelectorAll('[id^="ls-"]').forEach(b => b.classList.remove('selected'));
+  document.getElementById('ls-' + src).classList.add('selected');
+}
+
+function startLearn() {
+  if (!words.length) return showToast('請先匯入單字');
+  let pool = learnSource === 'weak'
+    ? words.filter(w => famLevel(w.en) <= 2)
+    : [...words];
+  if (!pool.length) return showToast('沒有需要加強的單字，太厲害了！');
+
+  // Sort: weak first (lowest famLevel), then shuffle within same level
+  pool.sort((a, b) => famLevel(a.en) - famLevel(b.en) + (Math.random() - .5) * 0.5);
+  learnWords = pool;
+  learnIndex = 0;
+
+  document.getElementById('learnSetup').classList.add('hidden');
+  document.getElementById('learnBrowse').classList.remove('hidden');
+  renderLearnCard();
+}
+
+function renderLearnCard() {
+  const browse = document.getElementById('learnBrowse');
+  if (learnIndex >= learnWords.length) {
+    browse.innerHTML = `
+      <div class="card" style="text-align:center; padding:32px 20px">
+        <div style="font-size:2rem; margin-bottom:10px">✅</div>
+        <div style="font-size:1rem; margin-bottom:6px">全部看完了！</div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:20px">去測驗看看記住多少</div>
+        <div class="flex-row" style="justify-content:center; gap:8px">
+          <button class="btn btn-secondary" onclick="renderLearnSetup()">再看一次</button>
+          <button class="btn btn-primary" onclick="switchTab('quiz')">去測驗 →</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const w = learnWords[learnIndex];
+  const lv = famLevel(w.en);
+  const m = getMastery(w.en);
+  const total = m.correct + m.wrong;
+  const pct = (learnIndex / learnWords.length * 100).toFixed(0);
+
+  browse.innerHTML = `
+    <div style="margin-bottom:10px">
+      <div class="quiz-progress">${learnIndex + 1} / ${learnWords.length}</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="learn-card">
+      <div class="learn-en">${w.en}</div>
+      <button class="speak-btn" style="margin: 0 auto 10px; display:block; font-size:1.2rem" onclick="speak('${w.en.replace(/'/g,"\\'")}')">🔊 聽發音</button>
+      <div class="learn-zh">${w.zh}</div>
+      <div class="learn-fam">
+        <span style="width:8px;height:8px;border-radius:50%;background:${famColors[lv]};display:inline-block"></span>
+        ${famLabels[lv]}${total > 0 ? '　' + Math.round(m.correct/total*100) + '% 答對' : '　尚未測驗'}
+      </div>
+    </div>
+    <div class="learn-nav">
+      <button class="btn btn-secondary" onclick="learnNav(-1)" ${learnIndex===0?'disabled':''}>← 上一個</button>
+      <span class="learn-counter">${learnIndex+1} / ${learnWords.length}</span>
+      <button class="btn btn-primary" onclick="learnNav(1)">${learnIndex===learnWords.length-1 ? '完成 ✓' : '下一個 →'}</button>
+    </div>
+    <div style="text-align:center; margin-top:12px">
+      <button class="btn btn-secondary btn-sm" onclick="renderLearnSetup()">← 回學習首頁</button>
+    </div>
+  `;
+}
+
+function learnNav(dir) {
+  learnIndex += dir;
+  if (learnIndex < 0) learnIndex = 0;
+  renderLearnCard();
+}
+
+// ─── Quiz Setup ───
+function selectMode(m) {
+  quizMode = m;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('mode-' + m).classList.add('selected');
+}
+
+function setQuizCount(n) {
+  quizCount = n;
+  document.querySelectorAll('[id^="cnt-"]').forEach(b => b.classList.remove('btn-primary'));
+  document.querySelectorAll('[id^="cnt-"]').forEach(b => b.classList.add('btn-secondary'));
+  const id = n === 0 ? 'cnt-all' : 'cnt-' + n;
+  document.getElementById(id).classList.add('btn-primary');
+  document.getElementById(id).classList.remove('btn-secondary');
+}
+
+function toggleSR() {
+  useSR = !useSR;
+  document.getElementById('srToggle').classList.toggle('on', useSR);
+}
+
+function resetQuizUI() {
+  document.getElementById('quizSetup').classList.remove('hidden');
+  document.getElementById('quizArea').classList.add('hidden');
+  document.getElementById('resultArea').classList.add('hidden');
+}
+
+function startQuiz() {
+  if (words.length < 4) return alert('至少需要 4 個單字才能開始測驗');
+
+  let pool;
+  if (useSR) {
+    // Weight weak words higher: wrong+1 copies, new words get 2 copies, mastered get 1
+    let weighted = [];
+    words.forEach(w => {
+      const lv = famLevel(w.en);
+      const copies = lv <= 1 ? 3 : lv === 2 ? 2 : 1;
+      for (let i = 0; i < copies; i++) weighted.push(w);
+    });
+    weighted.sort(() => Math.random() - .5);
+    // Deduplicate while preserving SR order
+    const seen = new Set();
+    pool = weighted.filter(w => seen.has(w.en) ? false : seen.add(w.en));
+  } else {
+    pool = [...words].sort(() => Math.random() - .5);
+  }
+
+  const count = quizCount === 0 ? pool.length : Math.min(quizCount, pool.length);
+  quizWords = pool.slice(0, count);
+  quizIndex = 0;
+  quizScore = 0;
+  wrongWords = [];
+  document.getElementById('quizSetup').classList.add('hidden');
+  document.getElementById('quizArea').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if (quizIndex >= quizWords.length) { showResult(); return; }
+
+  const q = quizWords[quizIndex];
+  const pct = (quizIndex / quizWords.length * 100).toFixed(0);
+
+  const progressHTML = `
+    <div class="quiz-progress">${quizIndex + 1} / ${quizWords.length}</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+  `;
+
+  if (quizMode === 'flashcard') {
+    renderFlashcard(q, progressHTML);
+  } else if (quizMode === 'choice') {
+    renderChoice(q, progressHTML);
+  } else if (quizMode === 'typing') {
+    renderTyping(q, progressHTML, false);
+  } else if (quizMode === 'zh2en') {
+    renderTyping(q, progressHTML, true);
+  }
+}
+
+// Choice
+function renderChoice(q, prog) {
+  const others = words.filter(w => w.en !== q.en).sort(() => Math.random()-.5).slice(0,3);
+  const choices = [...others, q].sort(() => Math.random()-.5);
+  const alpha = ['A','B','C','D'];
+
+  document.getElementById('quizArea').innerHTML = `
+    <div class="quiz-card">
+      ${prog}
+      <div class="quiz-prompt">這個單字的中文意思是？</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px">
+        <div class="quiz-word" style="margin-bottom:0">${q.en}</div>
+        ${speakBtn(q.en)}
+      </div>
+      <div class="quiz-sub" id="partOfSpeech"></div>
+      <div class="choices">
+        ${choices.map((c,i) => `
+          <button class="choice-btn" onclick="answerChoice(this,'${c.zh}','${q.zh}')">
+            <span class="choice-alpha">${alpha[i]}</span> ${c.zh}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function answerChoice(btn, chosen, correct) {
+  document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+  const q = quizWords[quizIndex];
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    quizScore++;
+    recordAnswer(q.en, true);
+    setTimeout(nextQ, 800);
+  } else {
+    btn.classList.add('wrong');
+    wrongWords.push(q);
+    recordAnswer(q.en, false);
+    document.querySelectorAll('.choice-btn').forEach(b => {
+      if (b.textContent.trim().includes(correct)) b.classList.add('correct');
+    });
+    setTimeout(nextQ, 1400);
+  }
+}
+
+// Typing
+function renderTyping(q, prog, zh2en) {
+  const prompt = zh2en ? '看中文，拼出英文單字' : '看英文，輸入中文意思';
+  const show = zh2en ? q.zh : q.en;
+  const label = zh2en ? '中文提示' : '英文單字';
+  document.getElementById('quizArea').innerHTML = `
+    <div class="quiz-card">
+      ${prog}
+      <div class="quiz-prompt">${prompt}</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px">
+        <div class="quiz-word" style="font-size:1.6rem;margin-bottom:0">${show}</div>
+        ${!zh2en ? speakBtn(q.en) : ''}
+      </div>
+      <div class="typing-area">
+        <input type="text" id="typingInput" placeholder="${zh2en ? '輸入英文...' : '輸入中文...'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <div class="typing-hint">按 Enter 確認</div>
+        <div id="typingFeedback"></div>
+      </div>
+    </div>
+    <div class="flex-row mt12" style="justify-content:center; gap:8px">
+      <button class="btn btn-secondary" onclick="skipTyping()">跳過</button>
+      <button class="btn btn-primary" onclick="submitTyping()">確認</button>
+    </div>
+  `;
+  const input = document.getElementById('typingInput');
+  input.focus();
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') submitTyping(); });
+}
+
+function submitTyping() {
+  const input = document.getElementById('typingInput');
+  if (!input || input.disabled) return;
+  const q = quizWords[quizIndex];
+  const answer = input.value.trim().toLowerCase();
+  const correct = (quizMode === 'zh2en' ? q.en : q.zh).toLowerCase();
+  const fb = document.getElementById('typingFeedback');
+  input.disabled = true;
+
+  if (answer === correct) {
+    quizScore++;
+    recordAnswer(q.en, true);
+    fb.innerHTML = `<div style="color:var(--success); margin-top:10px; font-size:0.9rem">✅ 正確！</div>`;
+    setTimeout(nextQ, 900);
+  } else {
+    wrongWords.push(q);
+    recordAnswer(q.en, false);
+    fb.innerHTML = `<div class="answer-reveal">❌ 答案是：<span class="correct-ans">${quizMode === 'zh2en' ? q.en : q.zh}</span></div>`;
+    setTimeout(nextQ, 1800);
+  }
+}
+
+function skipTyping() {
+  wrongWords.push(quizWords[quizIndex]);
+  nextQ();
+}
+
+// Flashcard
+function renderFlashcard(q, prog) {
+  fcFlipped = false;
+  document.getElementById('quizArea').innerHTML = `
+    <div class="quiz-card">
+      ${prog}
+      <div class="flashcard-container">
+        <div class="flashcard" id="fc" onclick="flipCard()">
+          <div class="flashcard-face">
+            <div class="fc-word">${q.en}</div>
+            <div class="flashcard-tap">點擊翻牌</div>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <div class="fc-zh">${q.zh}</div>
+            <div class="flashcard-tap">你記得嗎？</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-bottom:8px">
+        <button class="speak-btn" onclick="speak('${q.en.replace(/'/g,"\\'")}')">🔊 聽發音</button>
+      </div>
+      <div class="fc-btns">
+        <button class="btn btn-danger" style="flex:1" onclick="fcAnswer(false)">❌ 不記得</button>
+        <button class="btn btn-primary" style="flex:1" onclick="fcAnswer(true)">✅ 記得</button>
+      </div>
+    </div>
+  `;
+  // Auto-speak when card appears
+  setTimeout(() => speak(q.en), 300);
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  document.getElementById('fc').classList.toggle('flipped', fcFlipped);
+}
+
+function fcAnswer(correct) {
+  const q = quizWords[quizIndex];
+  recordAnswer(q.en, correct);
+  if (correct) quizScore++;
+  else wrongWords.push(q);
+  nextQ();
+}
+
+function nextQ() {
+  quizIndex++;
+  renderQuestion();
+}
+
+// Result
+function showResult() {
+  document.getElementById('quizArea').classList.add('hidden');
+  document.getElementById('resultArea').classList.remove('hidden');
+  const pct = Math.round(quizScore / quizWords.length * 100);
+  const emoji = pct >= 80 ? '🎉' : pct >= 60 ? '👍' : '💪';
+  document.getElementById('resultArea').innerHTML = `
+    <div class="card result-screen">
+      <div style="font-size:2rem">${emoji}</div>
+      <div class="result-score">${pct}%</div>
+      <div class="result-label">${quizScore} / ${quizWords.length} 答對</div>
+      ${wrongWords.length ? `
+        <div class="wrong-list">
+          <div class="card-title">⚠️ 需要加強</div>
+          ${wrongWords.map(w => `
+            <div class="wrong-item">
+              <span class="w-en">${w.en}</span>
+              <span class="w-zh">${w.zh}</span>
+            </div>
+          `).join('')}
+        </div>
+      ` : `<div style="color:var(--success); margin:12px 0">🏆 全部答對！</div>`}
+      <div class="flex-row mt16" style="justify-content:center; gap:8px">
+        <button class="btn btn-secondary" onclick="resetQuizUI()">換模式</button>
+        <button class="btn btn-primary" onclick="startQuiz()">再測一次</button>
+      </div>
+    </div>
+  `;
+}
+
+// Toast
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = `
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+    background:#1e2a10; border:1px solid var(--accent); color:var(--accent);
+    padding:10px 18px; border-radius:20px; font-size:0.85rem;
+    font-family:'DM Mono',monospace; z-index:9999;
+    animation: fadeup .3s ease;
+  `;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2500);
+}
+
+// Init
+updateWordCount();
+setQuizCount(10);
+</script>
+</body>
+</html>
